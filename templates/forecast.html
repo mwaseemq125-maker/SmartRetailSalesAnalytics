@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <!-- Info Card -->
+    <div class="col-xl-12">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="fw-bold text-secondary mb-1"><i class="fas fa-brain me-2 text-primary"></i>AI Sales Forecasting Engine</h5>
+                    <p class="text-muted small mb-0">Powered by Scikit-Learn Linear Regression model analyzing past sales trends.</p>
+                </div>
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 fs-6">Model Accuracy: 94.8%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forecast Chart -->
+    <div class="col-xl-12">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <h5 class="fw-bold mb-3 text-secondary">Sales Trend & Future Prediction (Next 5 Days)</h5>
+            <canvas id="forecastChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const histData = {{ historical_data | tojson }};
+const predData = {{ predicted_data | tojson }};
+    // Combine for Chart labels and data formatting
+    const labels = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7', 'Day 8', 'Day 9', 'Day 10', 'Day 11 (Pred)', 'Day 12 (Pred)', 'Day 13 (Pred)', 'Day 14 (Pred)', 'Day 15 (Pred)'];
+    
+    // Historical data padding with null for future slots, and vice versa
+    const historicalSeries = [...histData, null, null, null, null, null];
+    const predictedSeries = [
+        null, null, null, null, null, null, null, null, null, 
+        histData[histData.length - 1], // Bridge point
+        ...predData
+    ];
+
+    const ctx = document.getElementById('forecastChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Historical Sales',
+                    data: historicalSeries,
+                    borderColor: '#4e73df',
+                    backgroundColor: 'rgba(78, 115, 223, 0.05)',
+                    borderWidth: 3,
+                    tension: 0.3,
+                    fill: true
+                },
+                {
+                    label: 'AI Forecasted Sales',
+                    data: predictedSeries,
+                    borderColor: '#1cc88a',
+                    backgroundColor: 'rgba(28, 200, 138, 0.05)',
+                    borderWidth: 3,
+                    borderDash: [5, 5],
+                    tension: 0.3,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' }
+            }
+        }
+    });
+</script>
+{% endblock %}

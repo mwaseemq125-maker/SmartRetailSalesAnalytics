@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Sales Analytics - Smart Retail{% endblock %}
+{% block page_title %}Sales Analytics & Performance Trends{% endblock %}
+
+{% block content %}
+    <div class="container-fluid" style="padding: 0;">
+        <p class="text-muted mb-4">Detailed statistical insights, category breakdowns, and performance trends.</p>
+        
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+            <!-- Bar Chart -->
+            <div class="card" style="background: var(--card-bg, #1e293b); padding: 20px; border-radius: 8px; flex: 1; min-width: 300px; border: 1px solid rgba(255,255,255,0.05);">
+                <h3 style="color: #fff; margin-bottom: 15px;">Monthly Sales Trend</h3>
+                <canvas id="salesChart"></canvas>
+            </div>
+            
+            <!-- Pie Chart -->
+            <div class="card" style="background: var(--card-bg, #1e293b); padding: 20px; border-radius: 8px; flex: 1; min-width: 300px; border: 1px solid rgba(255,255,255,0.05);">
+                <h3 style="color: #fff; margin-bottom: 15px;">Category Breakdown</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Scripts -->
+    <script>
+        // Bar Chart Script
+        const ctx1 = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Sales ($)',
+                    data: [12000, 19000, 15000, 25000, 32000, 48592],
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            }
+        });
+
+        // Pie Chart Script
+        const ctx2 = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Electronics', 'Clothing', 'Groceries', 'Home Decor'],
+                datasets: [{
+                    data: [40, 25, 20, 15],
+                    backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0']
+                }]
+            }
+        });
+    </script>
+{% endblock %}

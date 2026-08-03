@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Transaction History - Smart Retail{% endblock %}
+{% block page_title %}Transaction History{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding: 0;">
+    <p class="text-muted mb-4">Detailed records of past retail transactions and sales logs.</p>
+    
+    <div class="card bg-dark text-white p-4 shadow-sm border-0" style="background: var(--card-bg, #1e293b);">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="padding: 12px;">ID</th>
+                        <th style="padding: 12px;">Product</th>
+                        <th style="padding: 12px;">Category</th>
+                        <th style="padding: 12px;">Quantity</th>
+                        <th style="padding: 12px;">Unit Price</th>
+                        <th style="padding: 12px;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td style="padding: 10px;">{{ sale.id }}</td>
+                        <td style="padding: 10px;">{{ sale.product_name }}</td>
+                        <td style="padding: 10px;">{{ sale.category }}</td>
+                        <td style="padding: 10px;">{{ sale.quantity }}</td>
+                        <td style="padding: 10px;">${{ sale.unit_price }}</td>
+                        <td style="padding: 10px;">${{ sale.total_sales }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

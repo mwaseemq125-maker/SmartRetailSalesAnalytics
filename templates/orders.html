@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Smart Retail{% endblock %}
+{% block page_title %}Orders Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid" style="padding: 0;">
+    <p class="text-muted mb-4">Welcome! Here you can view all customer orders.</p>
+    
+    <div class="card bg-dark text-white p-4 shadow-sm border-0" style="background: var(--card-bg, #1e293b);">
+        <div class="orders-list">
+            <p class="mb-3">No orders found yet.</p>
+        </div>
+        
+        <div class="mt-3">
+            <a href="/reports" class="btn btn-primary btn-sm me-2">Go to Reports</a>
+            <a href="/customers" class="btn btn-outline-light btn-sm">Go to Customers</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
